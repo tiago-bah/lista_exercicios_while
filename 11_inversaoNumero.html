@@ -8,11 +8,16 @@
     */
 
     //ENTRADA
-
-
+    let numeros = prompt("Insira os numeros para inverter");
+    let listaNum = numeros.split("")
     //PROCESSAMENTO
-
-
+    let inverso = [];
+    let contador = listaNum.length - 1;
+    while (contador >= 0) {
+        inverso.push(listaNum[contador]);
+        contador--
+    }
+    document.writeln(`Lista invertida: ${inverso}`);
     //SAÍDA
 
 </script>

@@ -6,11 +6,22 @@
     */
 
     //ENTRADA
-
+    let popA = 80000;
+    let popB = 200000;
+    const taxaA = 0.03;
+    const taxaB = 0.015;
 
     //PROCESSAMENTO
-
+    let anos = 0;
+    while (popA < popB) {
+        popA = popA + popA * taxaA;
+        popB = popB + popB * taxaB;
+        anos++;
+    }
 
     //SAÍDA
+    document.writeln(`Anos necessários: ${anos}`);
+    document.writeln(`População A: ${Math.floor(popA)}`);
+    document.writeln(`População B: ${Math.floor(popB)}`);
 
 </script>

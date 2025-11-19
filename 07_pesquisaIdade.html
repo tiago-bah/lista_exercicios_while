@@ -12,12 +12,52 @@
     Finalize a entrada de dados ao ser digitada uma idade negativa.
     */
 
-    //ENTRADA
+    //ENTRADA / PROCESSAMENTO
+    let somaSalarios = 0;
+    let maiorIdade = 0;
+    let menorIdade = Infinity;
+    let qtdMulheres = 0;
+    let menorSalario = Infinity;
+    let idadeMenorSalario = 0;
+    let sexoMenorSalario = 0;
+    let contador = 0;
 
+    while (true) {
+        let idade = Number(prompt('Digite a idade (negativa para encerrar)'));
+        if (idade < 0) break;
 
-    //PROCESSAMENTO
+        let sexo = prompt('Digite o sexo (M/F)').toUpperCase();
+        if (sexo !== 'M' && sexo !== 'F') {
+            alert('Sexo inválido. Use M ou F.');
+            continue;
+        }
 
+        let salario = Number(prompt('Digite o salário'));
+        if (salario < 0) {
+            alert('Salário inválido. Tente novamente.');
+            continue;
+        }
+
+        //acumula
+        somaSalarios += salario;
+        contador++;
+        if (idade > maiorIdade) maiorIdade = idade;
+        if (idade < menorIdade) menorIdade = idade;
+        if (sexo === 'F') qtdMulheres++;
+
+        if (salario < menorSalario) {
+            menorSalario = salario;
+            idadeMenorSalario = idade;
+            sexoMenorSalario = sexo;
+        }
+    }
 
     //SAÍDA
+    const mediaSalarios = somaSalarios / contador;
+    document.writeln(`Média dos salários: R$ ${mediaSalarios.toFixed(2)}`);
+    document.writeln(`Maior idade: ${maiorIdade}`);
+    document.writeln(`Menor idade: ${menorIdade}`);
+    document.writeln(`Quantidade de mulheres: ${qtdMulheres}`);
+    document.writeln(`Menor salário: R$ ${menorSalario.toFixed(2)} (idade: ${idadeMenorSalario}, sexo: ${(sexoMenorSalario == 'F') ? 'Feminino' : 'Masculino'})`);
 
 </script>

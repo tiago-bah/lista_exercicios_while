@@ -11,11 +11,46 @@
     */
 
     //ENTRADA
+    let nome = prompt("Insira seu nome");
+    while (!nome || nome.length < 3) {
+        alert("Insira um nome válido (maior que 3 caracteres)");
+        nome = prompt("Insira seu nome");
+    }
 
+    let idade = Number(prompt("Insira sua idade"));
+    while (idade < 0 || idade > 150) {
+        alert("Insira uma idade válida (entre 0 e 150)");
+        idade = Number(prompt("Insira sua idade"));
+    }
 
-    //PROCESSAMENTO
+    let salario = Number(prompt("Insira seu salário"));
+    while (salario <= 0) {
+        alert("Insira um salário válido (maior que zero)");
+        salario = Number(prompt("Insira seu salário"));
+    }
 
+    let sexo = prompt("Insira seu sexo (F-Feminino M-Masculino)");
+    sexo = sexo.toUpperCase();
+    while (sexo !== 'F' && sexo !== 'M') {
+        alert("Sexo inválido. Use 'F' para feminino ou 'M' para masculino.");
+        sexo = prompt("Insira seu sexo (F-Feminino M-Masculino)");
+        sexo = sexo.toUpperCase();
+    }
 
+    let estado = prompt("Insira seu estado civil (S-solteiro, C-casado, V-viúvo, D-divorciado)");
+    estado = estado.toUpperCase();
+    while (estado !== 'S' && estado !== 'C' && estado !== 'V' && estado !== 'D') {
+        alert("Estado civil inválido. Use S, C, V ou D.");
+        estado = prompt("Insira seu estado civil (S-solteiro, C-casado, V-viúvo, D-divorciado)");
+        estado = estado.toUpperCase();
+    }
+    sexo = (sexo == 'M') ? 'Masculino' : 'Feminino'
+    estado = (estado == 'S') ? 'Solteiro' : (estado == 'C') ? 'Casado' : (estado == 'V') ? 'Viuvo' : 'Divorciado'
     //SAÍDA
+    document.writeln(`Nome: ${nome}`);
+    document.writeln(`Idade: ${idade}`);
+    document.writeln(`Salário: R$ ${salario.toFixed(2)}`);
+    document.writeln(`Sexo: ${sexo}`);
+    document.writeln(`Estado Civil: ${estado}`);
 
 </script>

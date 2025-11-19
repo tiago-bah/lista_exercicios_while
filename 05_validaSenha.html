@@ -6,11 +6,16 @@
     */
 
     //ENTRADA
-
+    const senhaCorreta = 2002;
+    let senha = Number(prompt('Digite a senha (4 dígitos)'));
 
     //PROCESSAMENTO
-
+    while (senha !== senhaCorreta) {
+        alert('Senha Incorreta');
+        senha = Number(prompt('Digite a senha (4 dígitos)'));
+    }
 
     //SAÍDA
+    document.writeln('Senha Correta');
 
 </script>

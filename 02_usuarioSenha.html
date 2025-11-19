@@ -6,10 +6,17 @@
     */
 
     //ENTRADA
-
-
+    let usuario = prompt("Insira seu nome de usuario");
+    while (true) {
+        let senha = prompt("Insira uma senha");
+        if (senha == usuario) {
+            alert("A senha nao pode ser igual ao nome de usuario");
+        } else {
+            break
+        }
+    }
+    document.writeln("Usuario cadastrado")
     //PROCESSAMENTO
-
 
     //SAÍDA
 

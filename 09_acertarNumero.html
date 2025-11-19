@@ -5,11 +5,25 @@
     */
 
     //ENTRADA
-
+    const secreto = Math.floor(Math.random() * 30) + 1;
 
     //PROCESSAMENTO
-
+    while (true) {
+        let chute = Number(prompt('Tente adivinhar o número entre 1 e 30'));
+        if (chute < 1 || chute > 30) {
+            alert('Chute inválido. Informe um número entre 1 e 30.');
+            continue;
+        }
+        if (chute === secreto) {
+            break;
+        } else if (chute < secreto) {
+            alert('É maior');
+        } else {
+            alert('É menor');
+        }
+    }
 
     //SAÍDA
+    document.writeln(`Parabéns! Você acertou o número ${secreto}`);
     
 </script>

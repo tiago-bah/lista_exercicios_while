@@ -20,11 +20,36 @@
     */
 
     //ENTRADA
-
+    let votos1 = 0;
+    let votos2 = 0;
+    let nulos = 0;
+    let brancos = 0;
 
     //PROCESSAMENTO
+    while (true) {
+        let voto = parseInt(prompt('Votação:\n1 - Joãozinho\n2 - Mariazinha\n3 - Nulo\n4 - Branco\n0 - Encerrar'));
+        if (voto === 0) break;
+        if (voto === 1) votos1++;
+        else if (voto === 2) votos2++;
+        else if (voto === 3) nulos++;
+        else if (voto === 4) brancos++;
+        else alert('Opção inválida. Use 1,2,3,4 ou 0 para encerrar.');
+    }
 
+    const total = votos1 + votos2 + nulos + brancos;
 
     //SAÍDA
+    document.writeln(`Votos Joãozinho: ${votos1}`);
+    document.writeln(`Votos Mariazinha: ${votos2}`);
+    document.writeln(`Votos Nulos: ${nulos} (${total>0? (nulos/total*100).toFixed(2) : '0.00'}%)`);
+    document.writeln(`Votos Brancos: ${brancos} (${total>0? (brancos/total*100).toFixed(2) : '0.00'}%)`);
+
+    if (votos1 > votos2) {
+        document.writeln('Novo vereador: Joãozinho');
+    } else if (votos2 > votos1) {
+        document.writeln('Nova vereadora: Mariazinha');
+    } else {
+        document.writeln('Empatou');
+    }
 
 </script>

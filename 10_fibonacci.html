@@ -5,11 +5,26 @@
     */
 
     //ENTRADA
-
+    let n = Number(prompt('Quantos termos da sequência de Fibonacci você quer?'));
+    while (!n || n <= 0) {
+        alert('Informe um número inteiro positivo.');
+        n = Number(prompt('Quantos termos da sequência de Fibonacci você quer?'));
+    }
 
     //PROCESSAMENTO
-
+    let a = 0
+    let b = 1;
+    let seq = [];
+    let i = 0;
+    while (i < n) {
+        seq.push(a);
+        const next = a + b;
+        a = b;
+        b = next;
+        i++;
+    }
 
     //SAÍDA
+    document.writeln(`Fibonacci (${n} termos): ${seq}`);
     
 </script>
